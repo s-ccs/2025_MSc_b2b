@@ -5,7 +5,7 @@
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
-#SBATCH --mem=128G
+#SBATCH --mem=256G
 #SBATCH --time=36:00:00
 #SBATCH --output=slurm_results/logs/roamm_expand_time_window/rerp_expand_time_window/roamm_rerp_%A_%a.out
 #SBATCH --error=slurm_results/logs/roamm_expand_time_window/rerp_expand_time_window/roamm_rerp_%A_%a.err
