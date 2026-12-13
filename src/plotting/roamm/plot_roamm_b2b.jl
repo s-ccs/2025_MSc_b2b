@@ -1,7 +1,8 @@
 function plot_roamm_b2b(
     scores_all,
     scores_mean;
-    title = "ROAMM — B2B"
+    title = "ROAMM — B2B",
+    signed = true
 )
 
     targets = [
@@ -21,6 +22,7 @@ function plot_roamm_b2b(
 
     fig = Figure(size = (1500, 460))
     colgap!(fig.layout, 30)
+    axes = Axis[]
     for (i, target) in enumerate(targets)
 
         sub = scores_all[scores_all.coefname .== target, :]
@@ -33,12 +35,21 @@ function plot_roamm_b2b(
             fig[1, i],
             title = titles[i],
             xlabel = "Time relative to fixation onset (s)",
-            ylabel = i == 1 ? "Absolute B2B coefficient (log scale)" : "",
-            xticks = -0.1:0.1:1.0,
+            ylabel = i == 1 ? (signed ? "Signed B2B S" : "Absolute B2B S (log scale)") : "",
+            xticks = -0.5:0.25:1.0,
 
             # Shared log scale with scientific notation
-            yscale = log10,
-            yticks = (
+            #yscale = signed ? identity : log10,
+            # yscale = signed ? Makie.Symlog10(1e-4) : log10,
+            #yticks = signed ? Makie.automatic : (
+            #    [1e-8, 1e-6, 1e-4, 1e-2],
+            #    ["10⁻⁸", "10⁻⁶", "10⁻⁴", "10⁻²"]
+            #),
+            yscale = signed ? Makie.Symlog10(1e-4) : log10,
+            yticks = signed ? (
+                [-1e-2, -1e-3, 0.0, 1e-3, 1e-2],
+                ["−0.01", "−0.001", "0", "0.001", "0.01"]
+            ) : (
                 [1e-8, 1e-6, 1e-4, 1e-2],
                 ["10⁻⁸", "10⁻⁶", "10⁻⁴", "10⁻²"]
             ),
@@ -50,6 +61,7 @@ function plot_roamm_b2b(
             xgridvisible = false,
             ygridvisible = false
         )
+        push!(axes, ax)
 
         # Individual subjects
         for subject in unique(sub.subject)
@@ -71,7 +83,7 @@ function plot_roamm_b2b(
         lines!(
             ax,
             sm.time,
-            sm.estimate_mean,
+            sm.winsor20,
             color = "#246B9A",
             linewidth = 3
         )
@@ -95,14 +107,27 @@ function plot_roamm_b2b(
             linewidth = 1
         )
 
+        if signed
+            hlines!(
+                ax, [0.0],
+                color = (:gray, 0.5),
+                linestyle = :dash
+            )
+        end
+
         # Identical axis limits for all three predictors
-        xlims!(ax, -0.1, 1.0)
-        ylims!(ax, 1e-8, 1.0)
+        xlims!(ax, -0.5, 1.0)
+        if !signed
+            ylims!(ax, 1e-8, 1.0)
+        end
     end
 
+    if signed
+        linkyaxes!(axes...)
+    end
     Label(
         fig[0, 1:3],
-        "$title (N = $n_subjects)",
+        "$title ($(signed ? "signed" : "absolute") S, 20% winsorized mean, N = $n_subjects)",
         fontsize = 22,
         font = :bold
     )
@@ -173,7 +198,8 @@ function plot_roamm_b2b_heatmap(scores_all; title = "ROAMM — B2B — subject-l
             1:length(subjects),
             mat_log,
             colormap = :viridis,
-            colorscale=log10
+            colorscale=log10,
+            colorrange = (cmin, cmax)
         )
 
         vlines!(

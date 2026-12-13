@@ -99,7 +99,7 @@ function _run_two_step_b2b(
 		result[!, :estimate_signed] = copy(result.estimate)
 
 		# B2B has no sign
-		result.estimate .= abs.(result.estimate)
+		# result.estimate .= abs.(result.estimate)
 
 		# remove intercept
 		result = result[result.coefname .!= "(Intercept)", :]

@@ -15,7 +15,7 @@ function plot_roamm_decoding(scores_all, scores_summary;
             title = titles[i],
             xlabel = "Time relative to fixation onset (s)",
             ylabel = i == 1 ? "Correlation (r)" : "",
-            xticks = -0.5:0.25:1.0,
+            xticks = -0.1:0.2:1.0,
             topspinevisible = false,
             rightspinevisible = false,
             xgridvisible = false,
@@ -79,7 +79,7 @@ function plot_roamm_decoding(scores_all, scores_summary;
             linewidth = 1
         )
 
-        xlims!(ax, -0.5, 1.0)
+        xlims!(ax, -0.1, 1.0)
     end
     linkyaxes!(axes...)
 

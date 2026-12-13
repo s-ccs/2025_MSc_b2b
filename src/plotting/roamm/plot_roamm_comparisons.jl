@@ -26,8 +26,8 @@ function plot_standard_vs_rerp(
         # Mean across subjects
         combine(
             groupby(subject_mean, [:target, :time]),
-            #:r => (x -> winsorized_mean(x; proportion=0.2)) => :winsor20
-            :r => mean => :r_mean
+            :r => (x -> winsorized_mean(x; proportion=0.2)) => :winsor20
+            #:r => mean => :r_mean
         )
     end
 
@@ -62,14 +62,14 @@ function plot_standard_vs_rerp(
         )
 
         lines!(
-            ax, std.time, std.r_mean;
+            ax, std.time, std.winsor20;
             color = "#0072B2",
             linewidth = 3,
             label = "Standard decoding"
         )
 
         lines!(
-            ax, rer.time, rer.r_mean;
+            ax, rer.time, rer.winsor20;
             color = "#D55E00",
             linewidth = 3,
             label = "rERP decoding"
@@ -88,7 +88,7 @@ function plot_standard_vs_rerp(
 
     Label(
         fig[0, 1:3],
-        "ROAMM — Standard vs rERP Decoding (N = $(length(subjects)))",
+        "ROAMM — Standard vs rERP Decoding (20% winsorized mean, N = $(length(subjects)))",
         fontsize = 22,
         font = :bold
     )

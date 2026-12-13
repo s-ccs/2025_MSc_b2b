@@ -16,7 +16,7 @@ Base.@kwdef struct ConditionContinuousConfig
 
     overlap_interval_ms::Float64 = 250.0
     onset_condition_bias::Float64 = -0.6
-    shift_onset::Bool = true
+    shift_onset::Bool = false
 end
 
 struct ConditionContinuousDesign <: UnfoldSim.AbstractDesign
@@ -67,8 +67,8 @@ function make_cond_cont_components(cfg::ConditionContinuousConfig)
     )
 
     p300 = UnfoldSim.LinearModelComponent(
-        basis = UnfoldSim.p300(; sfreq = cfg.sfreq),
-        # basis = UnfoldSim.hanning(0.30, 0.35, cfg.sfreq),
+        # basis = UnfoldSim.p300(; sfreq = cfg.sfreq),
+        basis = UnfoldSim.hanning(0.30, 0.35, cfg.sfreq),
         formula = @formula(0 ~ 1 + continuous),
         β = [cfg.β0_p300, cfg.β_continuous],
         contrasts = Dict()
@@ -85,8 +85,8 @@ function make_cond_cont_onset(
     if !overlap
         max_component_length = maximum([
             length(UnfoldSim.n170(; sfreq = cfg.sfreq)),
-            length(UnfoldSim.p300(; sfreq = cfg.sfreq)),
-            #length(UnfoldSim.hanning(0.30, 0.35, cfg.sfreq))
+            #length(UnfoldSim.p300(; sfreq = cfg.sfreq)),
+            length(UnfoldSim.hanning(0.30, 0.35, cfg.sfreq))
         ])
 
         return UnfoldSim.UniformOnset(

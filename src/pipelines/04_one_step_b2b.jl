@@ -101,7 +101,7 @@ function _run_one_step_b2b(
 		result[!, :estimate_signed] = copy(result.estimate)
 
 		# B2B has no sign
-		result.estimate .= abs.(result.estimate)
+		# result.estimate .= abs.(result.estimate)
 
 		# remove intercept
         result = result[result.coefname .!= "(Intercept)", :]
@@ -178,7 +178,7 @@ function fit_one_step_b2b_roamm(
         "fixation" => (
             formula_b2b,
             Unfold.firbasis(
-                τ = [-0.1, 1.0],
+                τ = [-0.5, 1.0],
                 sfreq = sfreq
             ))]
 
@@ -203,7 +203,6 @@ function fit_one_step_b2b_roamm(
         eventcolumn = :event
     )
 
-    println("One-step B2B time: ", round(time() - t0 / 60; digits=2), "min")
 
     return(
         predictors = predictors,
