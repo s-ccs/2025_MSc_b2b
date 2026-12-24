@@ -53,11 +53,8 @@ md"""
 # Standard decoding: 
 
 Time-resolved ridge regression on epoched EEG without temporal overlap correction.
-"""
 
-# ╔═╡ c1dbc92d-9f76-46b9-bc66-3b20d9f4a06c
-md"""
-## Main Simulation
+## Main simulation
 
 Condition + Continuous Simulation
 """
@@ -158,7 +155,6 @@ MScB2B.plot_correlated_decoding(
 # ╠═f89289c4-0d23-4f5d-a521-0128619af914
 # ╠═4a10b5fc-63f3-4525-bd1f-86a3093a5098
 # ╟─a490881b-cab1-4250-ac72-545a03a4cec5
-# ╟─c1dbc92d-9f76-46b9-bc66-3b20d9f4a06c
 # ╠═b4814f31-7900-4674-8a71-a93ad282ced1
 # ╠═f5fcd9ef-4fd1-49c5-864e-7b39651b3034
 # ╠═23ede3fe-6ac5-4cbe-8488-5917e357d9a6
