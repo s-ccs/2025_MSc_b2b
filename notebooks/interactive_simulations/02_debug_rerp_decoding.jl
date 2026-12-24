@@ -58,7 +58,7 @@ linear deconvolution.
 
 ## Main simulation
 
-Condition + Continuous Simulation
+Categorical and continuous predictors
 """
 
 # ╔═╡ d3ac4ddd-a188-4601-945a-1342fd6bc44c
@@ -109,7 +109,7 @@ MScB2B.plot_standard_decoding(
 md"""
 ## Additional simulation
 
-Correlated Continuous Simulation
+Three correlated continuous predictors
 
 """
 

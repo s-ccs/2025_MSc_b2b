@@ -56,7 +56,7 @@ Time-resolved ridge regression on epoched EEG without temporal overlap correctio
 
 ## Main simulation
 
-Condition + Continuous Simulation
+Categorical and continuous predictors
 """
 
 # ╔═╡ b4814f31-7900-4674-8a71-a93ad282ced1
@@ -109,7 +109,7 @@ MScB2B.plot_standard_decoding(
 md"""
 ## Additional Simulation
 
-Correlated Continuous Simulation
+Three correlated continuous predictors
 """
 
 # ╔═╡ f6d48031-7e47-42e1-b0bd-e92e7d45cf31
