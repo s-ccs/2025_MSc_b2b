@@ -1,61 +1,69 @@
-# Combining Overlap Correction and Back-to-Back Regression Methods to Analyse Eye-Tracking–EEG Co-registration Data during Natural Reading
+# MSc Thesis: Combining Overlap Correction and Back-to-Back Regression Methods to Analyse Eye-Tracking–EEG Co-registration Data during Natural Reading
 
-**Master's Thesis in Computational Linguistics**  
-University of Stuttgart, 2026
+**Author:** Yanhong Xu
 
-**Author:** Yanhong Xu  
-**Supervisor:** Jun.-Prof. Dr. Benedikt Ehinger  
+**Supervisor:** Jun.-Prof. Dr. Benedikt Ehinger
+
 **Primary examiner:** Prof. Dr. Sebastian Padó
 
+**Year:** 2026
 
-## Project overview
 
-This repository contains the simulation framework, analysis pipelines
-and empirical results of my master's thesis.
+> [!NOTE]
+> Precomputed scores are available in [results/](results/).
+> Both simulation and ROAMM results can be visualised without
+> refitting the models.
+>
+> For an overview of the research process, see the
+> [progress log](_research/progress_log.md).
 
-The thesis investigates how temporal overlap between fixation-related
+
+## Project Description
+
+This thesis investigates how temporal overlap between fixation-related
 responses and correlations among lexical predictors affect the analysis
 of co-registered eye-tracking and EEG data during natural reading.
 
-It combines regression-based event-related potentials (rERP) for
-overlap correction with back-to-back regression (B2B) for disentangling
-the contributions of correlated predictors.
+It combines regression-based event-related potential (rERP) estimation
+for temporal overlap correction with back-to-back regression (B2B)
+to disentangle the contributions of correlated predictors.
 
+The proposed two-step approach is evaluated using simulations with
+known ground truth and natural reading data from the ROAMM dataset.
 
-## Research questions
+### Research Questions
 
-1. How do temporal overlap and predictor correlation affect decoding
-   performance and the recovery of predictor-specific effects in
-   simulated EEG data?
+1. In simulations with known ground truth, does combining overlap
+   correction with B2B regression improve the recovery of
+   predictor-specific effects in the presence of temporal overlap
+   and correlated predictors?
 
-2. Does combining overlap correction with B2B regression improve the
-   recovery of predictor-specific temporal effects?
-
-3. How does overlap correction affect decoding performance and B2B
+2. How does overlap correction affect decoding performance and B2B
    estimates of word length, word frequency and surprisal during
-   natural reading?
+   natural reading in the ROAMM dataset?
 
 
-## Analysis pipelines
+## Analysis Pipelines
 
 Five analysis pipelines were implemented to investigate different
-combinations of overlap correction and predictor disentanglement.
+combinations of temporal overlap correction and predictor
+disentanglement.
+
+The following table summarises the pipelines included in the final
+results of each study.
 
 | Pipeline | Main simulation | Additional simulation | ROAMM |
 |---|:---:|:---:|:---:|
-| 01 Standard decoding | ✓ | ✓ | ✓ |
-| 02 rERP decoding | ✓ | ✓ | ✓ |
-| 03 Plain B2B | ✓ | ✓ | ✓ |
-| 04 One-step B2B | ✓ | — | — |
-| 05 Two-step B2B | ✓ | ✓ | ✓ |
+| [01 Standard decoding](src/pipelines/01_standard_decoding.jl) | ✓ | ✓ | ✓ |
+| [02 rERP decoding](src/pipelines/02_rerp_decoding.jl) | ✓ | ✓ | ✓ |
+| [03 Plain B2B](src/pipelines/03_plain_b2b.jl) | ✓ | ✓ | ✓ |
+| [04 One-step B2B](src/pipelines/04_one_step_b2b.jl) | ✓ | — | — |
+| [05 Two-step B2B](src/pipelines/05_two_step_b2b.jl) | ✓ | ✓ | ✓ |
 
-The implementations are available in [src/pipelines/](src/pipelines/).
-
-
-## Simulation studies
+### Simulation Studies
 
 Two simulation studies with known ground truth were conducted using
-UnfoldSim.jl.
+[UnfoldSim.jl](https://github.com/unfoldtoolbox/UnfoldSim.jl).
 
 - **Main simulation:** One categorical and one continuous predictor
   under four scenarios varying temporal overlap and predictor
@@ -63,45 +71,53 @@ UnfoldSim.jl.
 - **Additional simulation:** Three correlated continuous predictors
   with and without temporal overlap.
 
-The simulation framework allows the effects of temporal overlap,
-predictor correlation and noise to be investigated systematically.
+### ROAMM Analysis
 
+The empirical analysis examines three lexical predictors during
+natural reading: word length, word frequency (Zipf scale) and word
+surprisal (GPT-2).
 
-## ROAMM analysis
+The effects of overlap correction were evaluated using decoding
+correlations (*r*), signed B2B coefficients (*S*) and predictor
+knockout effects (ΔR).
 
-The empirical analysis uses co-registered eye-tracking and EEG data
-from the ROAMM natural reading dataset.
-
-Three lexical predictors were investigated:
-
-- Word length
-- Word frequency (Zipf scale)
-- Word surprisal (GPT-2)
-
-The analysis compares decoding correlations (r), signed B2B
-coefficients (S) and predictor knockout effects (ΔR) before and
-after overlap correction.
-
-Statistical inference was performed using Wilcoxon signed-rank tests
-with threshold-free cluster enhancement (TFCE) and 10,000 permutations.
-The statistical analysis includes 43 participants with data available
-across all four pipelines.
+Statistical inference was performed using two-sided Wilcoxon
+signed-rank tests with threshold-free cluster enhancement (TFCE)
+and 10,000 permutations.
 
 ![ROAMM results](plots/final_figures/roamm/roamm_stats.svg)
 
-**Effects of overlap correction on decoding and B2B estimates (N = 43).**
-Coloured curves show group averages for each pipeline.
-Black curves represent paired differences between corrected and
-uncorrected pipelines. Horizontal bars indicate significant time
-points after TFCE correction (p < 0.05).
+**Effects of overlap correction on decoding and B2B estimates in
+ROAMM (N = 43).** Coloured curves show group averages for each
+pipeline. Black curves represent paired differences
+(corrected − uncorrected). Horizontal bars indicate significant
+time points after TFCE correction (*p* < 0.05).
 
-## Getting started
+### Main Findings
 
-### Julia environment
+- Combining rERP and B2B improved the recovery of predictor-specific
+  effect timing in simulations.
+- In ROAMM, early surprisal decoding may partly reflect information
+  shared with word length and frequency.
+- Both temporal overlap and predictor correlations should be
+  considered when interpreting EEG decoding results.
 
-The analysis was developed using Julia 1.12.3.
+
+## Getting Started
+
+### Environment Setup
+
+The project was developed using Julia 1.12.3.
 
 Clone the repository and start Julia from the project root.
+
+```bash
+git clone https://github.com/s-ccs/2025_MSc_b2b.git
+cd 2025_MSc_b2b
+julia
+```
+
+Activate the project environment and install the dependencies.
 
 ```julia
 using Pkg
@@ -110,27 +126,10 @@ Pkg.activate(".")
 Pkg.instantiate()
 ```
 
-### Viewing the results
+### Exploring the Results
 
-The repository includes precomputed scores that allow the results
-to be visualised without refitting the models.
-
-Install Pluto.jl in your default Julia environment if needed.
-
-```julia
-using Pkg
-Pkg.activate()
-Pkg.add("Pluto")
-```
-
-Launch Pluto:
-
-```julia
-using Pluto
-Pluto.run()
-```
-
-Open the following notebooks:
+The following Pluto notebooks provide access to the simulation
+and empirical results.
 
 | Notebook | Description |
 |---|---|
@@ -138,109 +137,106 @@ Open the following notebooks:
 | [roamm_results.jl](notebooks/roamm_results.jl) | ROAMM results and statistical analysis |
 | [interactive_simulations/](notebooks/interactive_simulations/) | Interactive exploration of simulation settings |
 
-The TFCE section of the ROAMM notebook runs permutation tests
-locally and may take several minutes.
+To launch Pluto.jl from your default Julia environment, run:
+
+```julia
+using Pkg
+
+Pkg.activate()
+Pkg.add("Pluto")  # Only required for the initial installation
+
+using Pluto
+Pluto.run()
+```
+
+Open the desired notebook in Pluto.
+
+Both results notebooks use precomputed scores and can be run
+without refitting the models. The ROAMM notebook additionally
+performs TFCE permutation tests, which may take several minutes.
 
 See [results/README.md](results/README.md) for details about the
-precomputed scores.
+available scores.
 
+### Reproducing the Analyses
 
-## Reproducing the analyses
+#### Simulation
 
-### Simulation
+Simulation configurations and data generation functions are defined
+in [src/simulations/](src/simulations/).
 
-The simulation configurations and data generation functions are
-defined in [src/simulations/](src/simulations/).
+The [interactive simulation notebooks](notebooks/interactive_simulations/)
+allow parameters such as noise levels, temporal overlap and predictor
+correlations to be adjusted.
 
-The interactive notebooks allow simulation parameters to be modified
-and the analysis pipelines to be explored.
+Standalone scripts for running the simulation analyses are available
+in [scripts/simulation/](scripts/simulation/).
 
-Standalone simulation scripts are available in
-[scripts/simulation/](scripts/simulation/).
+#### ROAMM
 
-To extract lightweight scores from the full simulation results, run:
+Reproducing the empirical analysis from raw data requires access
+to the [ROAMM dataset](https://openneuro.org/datasets/ds007629/versions/1.3.0).
 
-```bash
-julia --project=. scripts/simulation/collect_simulation_scores.jl
-```
+1. **Preprocessing:** Set up the Python environment using `uv sync`
+   in [ROAMM_preprocessing/](ROAMM_preprocessing/) and run the numbered
+   preprocessing scripts in numerical order.
+2. **Model fitting:** Run the corresponding Julia scripts in
+   [scripts/roamm/](scripts/roamm/). SLURM submission scripts are
+   available in [scripts/slurm/](scripts/slurm/).
+3. **Evaluation:** Run the B2B evaluation scripts for the plain
+   and two-step B2B pipelines.
+4. **Score extraction:** Collect participant-level scores from
+   the saved model outputs.
+5. **Visualisation and statistical analysis:** Open
+   [roamm_results.jl](notebooks/roamm_results.jl) in Pluto.
 
+> [!IMPORTANT]
+> Local data paths and computing cluster settings may need to be
+> adjusted before running the scripts.
 
-### ROAMM preprocessing
+#### Score Extraction
 
-ROAMM preprocessing is implemented in Python and managed using uv.
-
-Python 3.12 or later is required.
-
-```bash
-cd ROAMM_preprocessing
-uv sync
-```
-
-The preprocessing scripts are located in
-[ROAMM_preprocessing/scripts/](ROAMM_preprocessing/scripts/)
-and should be run in numerical order.
+The precomputed score files can be regenerated from the full
+model outputs using the following scripts.
 
 | Script | Description |
 |---|---|
-| `01_prepare_text.py` | Prepare reading materials |
-| `02_compute_length_frequency.py` | Compute word length and frequency |
-| `03_compute_surprisal.py` | Compute word surprisal |
-| `04_prepare_fixation_events.py` | Extract and prepare fixation events |
-| `05_merge_lexical_features.py` | Merge lexical predictors with fixation events |
-| `06_export_all_eeg.py` | Export EEG data for the Julia pipelines |
-| `07_quality_check.py` | Perform preprocessing quality checks |
+| [collect_simulation_scores.jl](scripts/simulation/collect_simulation_scores.jl) | Extract scores from both simulation studies |
+| [collect_roamm_scores.jl](scripts/roamm/collect_roamm_scores.jl) | Collect participant-level ROAMM scores across pipelines |
 
 
-### ROAMM model fitting and evaluation
+## Data Availability
 
-The Julia scripts for fitting and evaluating the ROAMM models are
-located in [scripts/roamm/](scripts/roamm/).
+The ROAMM dataset is publicly available on
+[OpenNeuro](https://openneuro.org/datasets/ds007629/versions/1.3.0).
 
-SLURM submission scripts are available in
-[scripts/slurm/](scripts/slurm/).
-
-After model fitting and B2B evaluation, collect the participant-level
-scores from the project root:
-
-```bash
-julia --project=. scripts/roamm/collect_roamm_scores.jl
-```
-
-The resulting scores can be analysed using
-[roamm_results.jl](notebooks/roamm_results.jl).
-
-
-## Data availability
-
-Precomputed simulation and ROAMM scores are provided in
-[results/](results/).
-
-Raw ROAMM data and full model outputs are excluded from this
-repository. Reproducing the analyses from the original data requires
-access to the corresponding datasets and adjustment of local
-data paths.
-
+Precomputed scores are included in [results/](results/).
 Exported figures are available in
 [plots/final_figures/](plots/final_figures/).
 
+Local copies of the ROAMM data and full model outputs are stored
+on the CCS lab server and are excluded from this repository.
 
-## Repository structure
+
+## Overview of Folder Structure
 
 ```text
 .
-├── _research/                     # Exploratory analyses and research notes
-├── notebooks/
-│   ├── interactive_simulations/    # Interactive simulation notebooks
-│   ├── simulation_results.jl       # Simulation results
-│   └── roamm_results.jl            # ROAMM results and statistical analysis
+├── _research/                     # Research notes and exploratory analyses
+│   └── progress_log.md            # Research progress log
 │
-├── plots/
+├── notebooks/                     # Pluto notebooks
+│   ├── interactive_simulations/   # Interactive simulation notebooks
+│   ├── simulation_results.jl      # Simulation results
+│   └── roamm_results.jl           # ROAMM results and statistical analysis
+│
+├── plots/                         # Exported figures
 │   ├── exploratory/               # Exploratory figures
 │   └── final_figures/
 │       ├── simulation/
 │       └── roamm/
 │
-├── results/
+├── results/                       # Precomputed scores
 │   ├── simulation/
 │   │   ├── main_sim/
 │   │   └── additional_sim/
@@ -252,31 +248,32 @@ Exported figures are available in
 │   ├── pyproject.toml
 │   └── uv.lock
 │
-├── scripts/
-│   ├── simulation/               # Simulation and score extraction scripts
-│   ├── roamm/                    # ROAMM model fitting and evaluation
-│   └── slurm/                    # SLURM submission scripts
+├── scripts/                       # Scripts for running the analyses
+│   ├── simulation/
+│   ├── roamm/
+│   └── slurm/
 │
-├── src/
-│   ├── pipelines/                # Analysis pipeline implementations
-│   ├── plotting/                 # Visualisation functions
+├── src/                           # Julia source code
+│   ├── pipelines/                 # Analysis pipeline implementations
+│   ├── plotting/                  # Visualisation functions
 │   │   ├── simulation/
 │   │   └── roamm/
-│   ├── simulations/              # Simulation configurations and data generation
-│   ├── statistics/               # Score extraction and TFCE analysis
-│   └── MScB2B.jl                 # Main Julia module
+│   ├── simulations/               # Simulation configurations
+│   ├── statistics/                # Score extraction and TFCE analysis
+│   └── MScB2B.jl                  # Main Julia module
 │
-├── report/                       # Thesis and presentation materials
-├── Project.toml                  # Julia project dependencies
-├── Manifest.toml                 # Julia package versions
+├── report/                        # Thesis and presentations
+├── Project.toml                   # Julia project dependencies
+├── Manifest.toml                  # Julia package versions
+├── .gitignore
 └── README.md
 ```
 
 
-## References
+## Bibliography
 
-The bibliography is available in
-[refs.bib](report/typst-template/refs.bib).
+[refs.bib](report/typst-template/refs.bib)
+
 
 ## Development history
 
