@@ -43,4 +43,4 @@ logs/
 # Include lightweight simulation scores
 !results/simulation/main_sim/main_simulation_scores.jls
 !results/simulation/additional_sim/additional_simulation_scores.jls
-
+!results/ROAMM/all_roamm_scores.jls
