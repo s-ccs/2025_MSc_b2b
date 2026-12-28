@@ -10,26 +10,21 @@
 
 
 > [!NOTE]
-> Precomputed scores are available in [results/](results/).
-> Both simulation and ROAMM results can be visualised without
-> refitting the models.
->
-> For an overview of the research process, see the
-> [progress log](_research/progress_log.md).
+> Explore the [precomputed results](results/) without refitting
+> the models, or see the [progress log](_research/progress_log.md)
+> for the research and development history.
 
 
 ## Project Description
 
 This thesis investigates how temporal overlap between fixation-related
-responses and correlations among lexical predictors affect the analysis
-of co-registered eye-tracking and EEG data during natural reading.
+responses and correlations among lexical predictors affect EEG
+decoding during natural reading.
 
 It combines regression-based event-related potential (rERP) estimation
-for temporal overlap correction with back-to-back regression (B2B)
-to disentangle the contributions of correlated predictors.
-
-The proposed two-step approach is evaluated using simulations with
-known ground truth and natural reading data from the ROAMM dataset.
+with back-to-back regression (B2B) to address both challenges, using
+simulations with known ground truth and co-registered eye-tracking
+and EEG data from the ROAMM dataset.
 
 ### Research Questions
 
@@ -45,12 +40,8 @@ known ground truth and natural reading data from the ROAMM dataset.
 
 ## Analysis Pipelines
 
-Five analysis pipelines were implemented to investigate different
-combinations of temporal overlap correction and predictor
-disentanglement.
-
-The following table summarises the pipelines included in the final
-results of each study.
+Five analysis pipelines were implemented to examine the effects
+of overlap correction and predictor disentanglement.
 
 | Pipeline | Main simulation | Additional simulation | ROAMM |
 |---|:---:|:---:|:---:|
@@ -62,7 +53,7 @@ results of each study.
 
 ### Simulation Studies
 
-Two simulation studies with known ground truth were conducted using
+Two simulation studies were conducted using
 [UnfoldSim.jl](https://github.com/unfoldtoolbox/UnfoldSim.jl).
 
 - **Main simulation:** One categorical and one continuous predictor
@@ -74,8 +65,8 @@ Two simulation studies with known ground truth were conducted using
 ### ROAMM Analysis
 
 The empirical analysis examines three lexical predictors during
-natural reading: word length, word frequency (Zipf scale) and word
-surprisal (GPT-2).
+natural reading: word length, word frequency (Zipf scale) and
+word surprisal (GPT-2).
 
 The effects of overlap correction were evaluated using decoding
 correlations (*r*), signed B2B coefficients (*S*) and predictor
@@ -126,22 +117,9 @@ Pkg.activate(".")
 Pkg.instantiate()
 ```
 
-### Exploring the Results
-
-The following Pluto notebooks provide access to the simulation
-and empirical results.
-
-| Notebook | Description |
-|---|---|
-| [simulation_results.jl](notebooks/simulation_results.jl) | Results of both simulation studies |
-| [roamm_results.jl](notebooks/roamm_results.jl) | ROAMM results and statistical analysis |
-| [interactive_simulations/](notebooks/interactive_simulations/) | Interactive exploration of simulation settings |
-
-To launch Pluto.jl from your default Julia environment, run:
+To launch Pluto.jl from the default Julia environment, run:
 
 ```julia
-using Pkg
-
 Pkg.activate()
 Pkg.add("Pluto")  # Only required for the initial installation
 
@@ -149,18 +127,27 @@ using Pluto
 Pluto.run()
 ```
 
+### Exploring the Results
+
 Open the desired notebook in Pluto.
+
+| Notebook | Description |
+|---|---|
+| [simulation_results.jl](notebooks/simulation_results.jl) | Results of both simulation studies |
+| [roamm_results.jl](notebooks/roamm_results.jl) | ROAMM results and statistical analysis |
+| [interactive_simulations/](notebooks/interactive_simulations/) | Interactive exploration of simulation settings |
 
 Both results notebooks use precomputed scores and can be run
 without refitting the models. The ROAMM notebook additionally
 performs TFCE permutation tests, which may take several minutes.
 
-See [results/README.md](results/README.md) for details about the
-available scores.
+See [results/README.md](results/README.md) for details about
+the available scores.
 
-### Reproducing the Analyses
 
-#### Simulation
+## Reproducing the Analyses
+
+### Simulation
 
 Simulation configurations and data generation functions are defined
 in [src/simulations/](src/simulations/).
@@ -169,32 +156,53 @@ The [interactive simulation notebooks](notebooks/interactive_simulations/)
 allow parameters such as noise levels, temporal overlap and predictor
 correlations to be adjusted.
 
-Standalone scripts for running the simulation analyses are available
-in [scripts/simulation/](scripts/simulation/).
+Standalone scripts are available in
+[scripts/simulation/](scripts/simulation/).
 
-#### ROAMM
+### ROAMM
 
 Reproducing the empirical analysis from raw data requires access
 to the [ROAMM dataset](https://openneuro.org/datasets/ds007629/versions/1.3.0).
 
-1. **Preprocessing:** Set up the Python environment using `uv sync`
-   in [ROAMM_preprocessing/](ROAMM_preprocessing/) and run the numbered
-   preprocessing scripts in numerical order.
-2. **Model fitting:** Run the corresponding Julia scripts in
-   [scripts/roamm/](scripts/roamm/). SLURM submission scripts are
-   available in [scripts/slurm/](scripts/slurm/).
-3. **Evaluation:** Run the B2B evaluation scripts for the plain
-   and two-step B2B pipelines.
-4. **Score extraction:** Collect participant-level scores from
-   the saved model outputs.
-5. **Visualisation and statistical analysis:** Open
-   [roamm_results.jl](notebooks/roamm_results.jl) in Pluto.
+**1. Preprocessing**
+
+Set up the Python environment using [uv](https://docs.astral.sh/uv/)
+from the repository root.
+
+```bash
+cd ROAMM_preprocessing
+uv sync
+```
+
+Run the numbered scripts in
+[ROAMM_preprocessing/scripts/](ROAMM_preprocessing/scripts/)
+in numerical order.
+
+**2. Model fitting**
+
+Run the Julia scripts in [scripts/roamm/](scripts/roamm/).
+SLURM submission scripts are available in
+[scripts/slurm/](scripts/slurm/).
+
+**3. Evaluation**
+
+Run the B2B evaluation scripts for the plain and two-step B2B
+pipelines.
+
+**4. Score extraction**
+
+Collect participant-level scores from the saved model outputs
+using [collect_roamm_scores.jl](scripts/roamm/collect_roamm_scores.jl).
+
+**5. Visualisation and statistical analysis**
+
+Open [roamm_results.jl](notebooks/roamm_results.jl) in Pluto.
 
 > [!IMPORTANT]
 > Local data paths and computing cluster settings may need to be
 > adjusted before running the scripts.
 
-#### Score Extraction
+### Score Extraction
 
 The precomputed score files can be regenerated from the full
 model outputs using the following scripts.
@@ -207,18 +215,18 @@ model outputs using the following scripts.
 
 ## Data Availability
 
-The ROAMM dataset is publicly available on
-[OpenNeuro](https://openneuro.org/datasets/ds007629/versions/1.3.0).
-
-Precomputed scores are included in [results/](results/).
-Exported figures are available in
-[plots/final_figures/](plots/final_figures/).
+- **Raw data:** [ROAMM on OpenNeuro](https://openneuro.org/datasets/ds007629/versions/1.3.0)
+- **Precomputed scores:** [results/](results/)
+- **Exported figures:** [plots/final_figures/](plots/final_figures/)
 
 Local copies of the ROAMM data and full model outputs are stored
 on the CCS lab server and are excluded from this repository.
 
 
-## Overview of Folder Structure
+## Repository Structure
+
+<details>
+<summary>Click to expand the folder structure</summary>
 
 ```text
 .
@@ -269,13 +277,9 @@ on the CCS lab server and are excluded from this repository.
 └── README.md
 ```
 
+</details>
+
 
 ## Bibliography
 
 [refs.bib](report/typst-template/refs.bib)
-
-
-## Development history
-
-An overview of the development process and exploratory analyses
-is available in the [progress log](_research/progress_log.md).
