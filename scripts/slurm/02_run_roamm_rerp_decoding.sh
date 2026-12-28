@@ -1,13 +1,14 @@
 #!/bin/bash
-#SBATCH --job-name=roamm_plain_b2b_eval
+#SBATCH --job-name=roamm_rerp_rms_inner5
 #SBATCH --account=st
 #SBATCH --partition=cpu
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
-#SBATCH --mem=32G
-#SBATCH --time=12:00:00
-#SBATCH --output=roamm_plain_b2b_eval_%A_%a.out
+#SBATCH --mem=256G
+#SBATCH --time=36:00:00
+#SBATCH --output=slurm_results/logs/roamm_expand_time_window/rerp_expand_time_window/roamm_rerp_%A_%a.out
+#SBATCH --error=slurm_results/logs/roamm_expand_time_window/rerp_expand_time_window/roamm_rerp_%A_%a.err
 
 set -e
 
@@ -27,6 +28,6 @@ echo "Node: $(hostname)"
 echo "Started: $(date)"
 
 # Run the existing pipeline
-"$JULIA" --threads=1 --project=. scripts/different_pipelines_on_roamm/03_plain_b2b_evaluation.jl
+"$JULIA" --threads=1 --project=. scripts/roamm/02_rerp_decoding_roamm_slurm.jl
 
 echo "Finished: $(date)"

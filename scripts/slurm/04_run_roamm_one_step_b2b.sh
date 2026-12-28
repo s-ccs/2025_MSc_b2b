@@ -28,7 +28,7 @@ echo "Node: $(hostname)"
 echo "Started: $(date)"
 
 # Run the existing pipeline
-"$JULIA" --threads=1 --project=. scripts/different_pipelines_on_roamm/04_one_step_b2b_roamm_slurm.jl
+"$JULIA" --threads=1 --project=. scripts/roamm/04_one_step_b2b_roamm_slurm.jl
 
 echo "Finished: $(date)" 
 
