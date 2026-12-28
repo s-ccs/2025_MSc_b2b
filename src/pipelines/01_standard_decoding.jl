@@ -9,29 +9,6 @@ MLJ.machine(
     kwargs...,
 )
 
-#function make_ridge_tuned_model(;
-#    inner_nfolds::Int = 3, 
-#    resolution::Int = 20
-#)
-#    ridge_model = RidgeRegressor()
-#
-#    lambda_range = range(
-#        ridge_model,
-#        :lambda;
-#        lower = 1e-6,
-#        upper = 1e2,
-#        scale = :log
-#    )
-#
-#    return TunedModel(
-#        model = ridge_model,
-#        resampling = CV(nfolds = inner_nfolds),
-#        tuning = Grid(resolution = resolution),
-#        range = lambda_range,
-#        measure = RSquared()
-#    )
-#end
-
 function decode_standard_ridge(
     dat,
     evts,
@@ -82,10 +59,10 @@ function decode_standard_ridge(
         for t in eachindex(predictions)
             pred = Float64.(predictions[t])
         
-            # Original: collect out-of-fold predictions
+            # Store out-of-fold predictions
             yhat[test_indices, t] .= pred
 
-            # New: correlation within each fold
+            # Compute Pearson correlation within each fold
             fold_scores[fold_idx, t] = cor(
                 pred,
                 y[test_indices]
@@ -96,11 +73,8 @@ function decode_standard_ridge(
     scores = DataFrame(
         timepoint = collect(1:n_timepoints),
         time = Float64.(times),
-        # time = (collect(1:n_timepoints) .- 1) ./ cfg.sfreq,
-        r_pooled_oof = [cor(yhat[:, t], y) for t in 1:n_timepoints],
-        # New: mean correlation across CV folds
-        r = vec(mean(fold_scores, dims =1)),
-        #r_squared = [RSquared()(yhat[:, t], y) for t in 1:n_timepoints]
+        # mean correlation across CV folds
+        r = vec(mean(fold_scores, dims =1))
     )
 
     return scores, yhat
