@@ -284,213 +284,91 @@ gradually building up:
 
 ## 30 Oct 2026
 
+### Progress
+- Completed the subject-level ROAMM analysis for 44 participants.
+- Inspected the group-level results across the four pipelines.
+- Started writing the thesis.
 
-# Current status
+## November 2026 — Statistical analysis and evaluation
 
-## ✅ Implemented / completed
+### Progress
+- Implemented the predictor knockout analysis (ΔR).
+- Finalised the evaluation measures: decoding correlation (r),
+  signed B2B coefficients (S), and knockout effects (ΔR).
+- Implemented group-level statistical tests using Wilcoxon
+  signed-rank tests and TFCE with 10,000 permutations.
+- Compared pipelines with and without overlap correction.
+- Finalised the simulation and ROAMM figures.
+- Continued writing the thesis.
 
-### Simulation
+## December 2026 — Thesis completion
 
-- [x] Main condition + continuous simulation
-- [x] `clean` / `overlap` / `confound` / `both` conditions
-- [x] Temporal-overlap manipulation
-- [x] Predictor-collinearity manipulation
-- [x] Standard ridge decoding
-- [x] rERP decoding
-- [x] Plain B2B
-- [x] One-step FIR + B2B
-- [x] Two-step rERP → reconstructed single trials → B2B
-- [x] Comparison plots across pipelines
-- [x] Sampling-rate sanity check
-- [x] Three-correlated-continuous-predictor simulation
-- [x] Hanning-window components
-- [x] Predictor-biased overlap
-- [x] Main simulation results generated
+### Progress
+- Finalised the statistical analysis and interpretation of the results.
+- Completed and submitted the master's thesis.
+- Gave the final thesis presentation and completed the oral
+  examination on 17 December.
 
-### ROAMM preprocessing
+### Key findings
+- Temporal overlap and predictor correlation can both lead to
+  decoding outside the simulated effect windows.
+- Two-step B2B improved the recovery of predictor-specific
+  time courses in the simulations.
+- In ROAMM, word length, frequency, and surprisal remained
+  decodable after overlap correction.
+- Signed B2B coefficients and knockout effects provided
+  complementary information about predictor contributions.
 
-- [x] Prepare text
-- [x] Compute word length
-- [x] Compute Zipf frequency
-- [x] Compute GPT-2 surprisal
-- [x] Prepare fixation-level events
-- [x] Merge lexical predictors with fixation events
-- [x] Align fixation events to EEG samples
-- [x] Export synchronized EEG data
-- [x] Initial EEG / FRP sanity checks
+## Dec 2026 — Repository clean-up
 
-### ROAMM analysis
+### Progress
+- Reorganised the repository structure.
+- Consolidated the simulation notebooks.
+- Prepared precomputed results for visualisation without
+  refitting the models.
+- Updated the documentation and README files.
 
-- [x] Single-run analysis
-- [x] Multi-run subject-level analysis
-- [x] Two-step B2B tested successfully on real EEG
-- [x] Full-subject analysis across **44 subjects**
-- [x] Four main pipelines run across subjects
-- [x] Subject-level results saved for group analysis
 
-### Method understanding
 
-- [x] Understand the basic B2B procedure:
-  - forward model G
-  - backward model H
-  - predictor-recovery matrix S
-- [x] Clarified that B2B S should be interpreted primarily as predictor-recovery / feature-importance strength rather than ERP amplitude.
-- [x] Investigated the role of ridge regularization.
-- [x] Investigated the SVD-based implementation used in the original code.
-- [x] GPT-2 choice justified for modelling incremental human reading.
-- [x] Identified parafoveal / multiple-word processing as a limitation of fixation-locked lexical analyses.
-
-## 🔍 Remaining questions
+## ✅ Final status — December 2026
 
 ### Simulation
 
-- [ ] Finalize numerical evaluation of recovery.
-- [ ] Decide which quantitative metrics are necessary for the final thesis.
-- [ ] Decide how much of the one-step B2B behaviour needs to be explained.
-- [ ] Finalize figures and figure layout.
-- [ ] Make sure the simulation ground truth and predictor correlations are clearly visualized.
+- [x] Finalised both simulation designs.
+- [x] Evaluated predictor recovery against the known ground truth.
+- [x] Compared all five pipelines.
+- [x] Finalised simulation figures and visualised predictor correlations.
 
 ### ROAMM
 
-- [ ] Aggregate subject-level results.
-- [ ] Produce group-level figures for the main predictors.
-- [ ] Inspect between-subject variability.
-- [ ] Decide whether one-step B2B needs to be run on the complete ROAMM dataset.
-- [ ] Select the final subset of real-data analyses to present in the thesis.
+- [x] Aggregated subject-level results.
+- [x] Inspected between-subject variability.
+- [x] Produced group-level figures for all three predictors.
+- [x] Compared four analysis pipelines.
+- [x] Excluded one-step B2B due to computational cost.
 
 ### Evaluation / statistics
 
-- [ ] Decide the main statistical test for group-level S.
-- [ ] Decide whether **ΔR** should be included as a complementary analysis.
-- [ ] Decide whether held-out / train-test evaluation is necessary.
-- [ ] If required, implement the minimum train/test analysis.
-- [ ] Define the final comparisons between plain B2B and overlap-corrected B2B.
+- [x] Evaluated decoding performance using Pearson's r.
+- [x] Evaluated signed B2B coefficients (S).
+- [x] Included predictor knockout effects (ΔR) as a complementary analysis.
+- [x] Implemented Wilcoxon signed-rank tests with TFCE correction.
+- [x] Compared pipelines with and without overlap correction.
 
 ### Writing
 
-- [x] Thesis writing started.
-- [ ] Finish simulation Methods.
-- [ ] Write ROAMM dataset and preprocessing Methods.
-- [ ] Write B2B / overlap-correction Methods.
-- [ ] Write simulation Results.
-- [ ] Write ROAMM Results.
-- [ ] Literature review / Introduction.
-- [ ] Discussion.
+- [x] Introduction and related work.
+- [x] Methodology.
+- [x] Simulation and ROAMM results.
+- [x] Discussion and conclusion.
+- [x] Thesis submitted.
+- [x] Final presentation and oral examination completed.
 
-## 🚩 Immediate priorities
+## 🔍 Future work
 
-1. **Finalize the statistical-analysis plan**
-
-   - Ask about the group-level statistical test.
-   - Decide whether ΔR is necessary.
-   - Decide whether train/test evaluation is necessary.
-
-2. **Finish the minimum remaining analyses**
-
-   - implement the agreed statistical test,
-   - implement ΔR / held-out evaluation only if needed,
-   - avoid adding large exploratory analyses unless they directly contribute to the thesis.
-
-3. **Aggregate the 44-subject ROAMM results**
-
-   - group mean,
-   - subject variability,
-   - main predictor effects,
-   - pipeline comparison.
-
-4. **Freeze the simulation analysis**
-
-   - final checks,
-   - final metrics,
-   - final figures.
-   - Avoid further simulation expansion unless a result cannot otherwise be justified.
-
-5. **Continue writing in parallel**
-
-   - finish the simulation Methods first,
-   - then ROAMM Methods,
-   - write Results as soon as each analysis is frozen.
-
-
-
-
-
-> [!IMPORTANT]
->
-> ### How to get started
->
-> Open the debugging notebook corresponding to the pipeline you want to inspect in Pluto:
->
-> - [`00_debug_simulation.jl`](../notebooks/00_debug_simulation.jl) — simulation setup and generated data
-> - [`01_debug_standard_decoding.jl`](../notebooks/01_debug_standard_decoding.jl) — standard decoding
-> - [`02_debug_rerp_decoding.jl`](../notebooks/02_debug_rerp_decoding.jl) — rERP decoding
-> - [`03_debug_plain_b2b.jl`](../notebooks/03_debug_plain_b2b.jl) — plain B2B
-> - [`04_debug_one_step_b2b.jl`](../notebooks/04_debug_one_step_b2b.jl) — one-step B2B
-> - [`05_debug_two_step_b2b.jl`](../notebooks/05_debug_two_step_b2b.jl) — two-step B2B
->
-> Each notebook activates and instantiates the repository environment automatically.
-
-
-> **Current structure:**
->```
-> ├── notebooks/                                     # interactive debugging notebooks with sliders for different configurations
-> │   ├── roamm                                      # debugging for ROAMM real data
-> │   │   ├── roamm_sanity_check.jl
-> │   │   ├── debug_roamm_two_step.jl
-> │   │   ├── roamm.jl
-> │   ├── 00_debug_simulation.jl 
-> │   ├── 01_debug_standard_decoding.jl
-> │   ├── 02_debug_rerp_decoding.jl
-> │   ├── 03_debug_plain_b2b.jl           
-> │   ├── 04_debug_one_step_b2b.jl
-> │   ├── 05_debug_two_step_b2b.jl
-> │   ├── 06_compare_pipelines.jl                    # overview of all five pipelines; no sliders
-> │   ├── 07_correlated_continuous_sim_pipelines.jl
-> │   └── simulation_controls.jl                     # shared PlutoUI sliders / simulation controls
->
-> ├── plots/                                         # date based plots dirs
-> ├── results/
-> │   ├── condition_continuous_Sim/
-> │   ├── correlated_continuous_Sim/
-> │   ├── roamm/
->
-> ├── ROAMM_preprocessing/
-> │   ├── logs/
-> │   ├── notebooks/
-> │   │   ├── 00_inspect_roamm.ipynb
-> │   │   ├── 01_check_roamm_preprocessing.ipynb
-> │   ├── scripts/
-> │   │   ├── 01_prepare_text.py
-> │   │   ├── 02_compute_length_frequency.py
-> │   │   ├── 03_compute_surprisal.py
-> │   │   ├── 04_prepare_fixation_events.py
-> │   │   ├── 05_merge_lexical_features.py
-> │   │   ├── 06_export_all_eeg.py
->
->  
-> ├── scripts/                                       # scripts for running and saving the five pipelines in folder `results/`
->
-> ├── src/
-> │   ├── pipelines                                 # implementations of the five pipelines
-> │   │   ├── 01_standard_decoding.jl
-> │   │   ├── 02_rerp_decoding.jl
-> │   │   ├── 03_plain_b2b.jl
-> │   │   ├── 04_one_step_b2b.jl
-> │   │   └── 05_two_step_b2b.jl
-> │   ├── plotting                                 # plotting functions
-> │   │   ├── plot_b2b.jl
-> │   │   └── plot_decoding.jl
-> │   ├── roamm
-> │   │   ├── two_step_b2b_roamm.jl
-> │   ├── simulations                               # simulation setup and data generation for Cond_cont & 3 correlated continuous
-> │   │   ├── ConditionContinuousSim.jl
-> │   │   ├── CorrelatedContinuousSim.jl  
-> │   ├── MScB2B.jl                                # main module of the custom MScB2B package
->```
-
-
-
-
-
-
+- [ ] Investigate the effect of regularisation on one-step B2B.
+- [ ] Improve the computational efficiency of one-step B2B.
+- [ ] Investigate predictor centring and intercept regularisation.
+- [ ] Model refixations as a separate event type.
+- [ ] Compare two-step B2B with regularised encoding models.
 
