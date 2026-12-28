@@ -16,7 +16,7 @@ Base.@kwdef struct ConditionContinuousConfig
 
     overlap_interval_ms::Float64 = 250.0
     onset_condition_bias::Float64 = -0.6
-    shift_onset::Bool = false
+    shift_onset::Bool = true
 end
 
 struct ConditionContinuousDesign <: UnfoldSim.AbstractDesign
