@@ -64,7 +64,7 @@ function _sd_make_axis(position; title, ylabel, show_x, show_y, x_limits, y_limi
     return ax
 end
 
-function plot_standard_decoding_grid(
+function plot_standard_decoding(
     scores::AbstractDataFrame,
     cfg;
     target::Symbol,

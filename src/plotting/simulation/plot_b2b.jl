@@ -116,7 +116,7 @@ function b2b_shared_y_window(
     return _b2b_y_limits(values)
 end
 
-function plot_b2b_grid(
+function plot_b2b(
     scores::AbstractDataFrame,
     cfg;
     target::Symbol,
