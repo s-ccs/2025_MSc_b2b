@@ -1,5 +1,5 @@
 ### A Pluto.jl notebook ###
-# v0.20.21
+# v1.1.2
 
 using Markdown
 using InteractiveUtils
@@ -154,12 +154,12 @@ MScB2B.plot_correlated_decoding(
 # ╠═c9a67dce-c511-440a-8e55-94582196c4ff
 # ╠═f89289c4-0d23-4f5d-a521-0128619af914
 # ╠═4a10b5fc-63f3-4525-bd1f-86a3093a5098
-# ╟─a490881b-cab1-4250-ac72-545a03a4cec5
+# ╠═a490881b-cab1-4250-ac72-545a03a4cec5
 # ╠═b4814f31-7900-4674-8a71-a93ad282ced1
 # ╠═f5fcd9ef-4fd1-49c5-864e-7b39651b3034
 # ╠═23ede3fe-6ac5-4cbe-8488-5917e357d9a6
 # ╠═4ca3c31f-7dcd-4e1a-9ec0-7a521b4b09d9
-# ╟─a1171a55-019d-45c1-9ae8-b70b45faaf27
+# ╠═a1171a55-019d-45c1-9ae8-b70b45faaf27
 # ╠═f6d48031-7e47-42e1-b0bd-e92e7d45cf31
 # ╠═ae7ee917-6ee7-43d1-8a5c-568fd05ee420
 # ╠═340a6cf7-f2bf-4db3-8aa0-081e184b1e46
